@@ -4,6 +4,8 @@
 
 [![tests](https://github.com/ibru8171/ai-mcp-server-factory/actions/workflows/tests.yml/badge.svg)](https://github.com/ibru8171/ai-mcp-server-factory/actions/workflows/tests.yml) ![Python](https://img.shields.io/badge/python-3.10%2B-blue) ![Streamlit](https://img.shields.io/badge/UI-Streamlit-red) ![Claude](https://img.shields.io/badge/LLM-Claude-orange) ![License: MIT](https://img.shields.io/badge/license-MIT-green)
 
+![🏭 MCP Server Factory screenshot](docs/screenshot.png)
+
 ## The problem it solves
 
 Agentic applications need tools: look up an order, search the policy documents, check a shipment, read a
