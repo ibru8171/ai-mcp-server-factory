@@ -1,0 +1,11 @@
+sku,product,category,price_inr,in_stock
+SKU-1001,Steel water bottle 1L,Kitchen,449,yes
+SKU-1002,Cotton bedsheet (double),Home,899,yes
+SKU-1003,Wireless earbuds,Electronics,1999,yes
+SKU-1004,Ceramic coffee mug,Kitchen,299,no
+SKU-1005,LED desk lamp,Electronics,1299,yes
+SKU-1006,Yoga mat 6mm,Fitness,799,yes
+SKU-1007,Pressure cooker 3L,Kitchen,1899,yes
+SKU-1008,Bluetooth speaker,Electronics,2499,no
+SKU-1009,Bath towel set,Home,999,yes
+SKU-1010,Running shoes,Fitness,2999,yes

@@ -1,0 +1,67 @@
+openapi: 3.0.3
+info:
+  title: ShopAPI (fictional)
+  version: "1.0"
+  description: A made-up online shop API used as an example. The .example domain never resolves.
+servers:
+  - url: https://api.shopapi.example/v1
+components:
+  securitySchemes:
+    bearerAuth:
+      type: http
+      scheme: bearer
+security:
+  - bearerAuth: []
+paths:
+  /orders/{order_id}:
+    get:
+      operationId: getOrder
+      summary: Get one order with its items, totals and status.
+      parameters:
+        - {name: order_id, in: path, required: true, description: "Order ID such as ORD-50012", schema: {type: string, pattern: "^ORD-[0-9]{5}$"}}
+      responses: {"200": {description: The order}}
+    delete:
+      operationId: cancelOrder
+      summary: Cancel an order that has not been packed yet.
+      parameters:
+        - {name: order_id, in: path, required: true, schema: {type: string}}
+      responses: {"204": {description: Cancelled}}
+  /orders/{order_id}/shipment:
+    get:
+      operationId: getShipmentStatus
+      summary: Courier, tracking number, latest scan and expected delivery date for an order.
+      parameters:
+        - {name: order_id, in: path, required: true, description: "Order ID such as ORD-50012", schema: {type: string}}
+      responses: {"200": {description: Shipment status}}
+  /orders/{order_id}/refunds:
+    post:
+      operationId: createRefund
+      summary: Issue a full or partial refund for an order.
+      parameters:
+        - {name: order_id, in: path, required: true, schema: {type: string}}
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [amount_inr, reason]
+              properties:
+                amount_inr: {type: number, minimum: 1, description: Amount to refund in rupees}
+                reason: {type: string, description: Short reason shown to the customer}
+      responses: {"201": {description: Refund created}}
+  /products:
+    get:
+      operationId: searchProducts
+      summary: Search the catalogue by text.
+      parameters:
+        - {name: q, in: query, required: true, description: Search words, schema: {type: string}}
+        - {name: limit, in: query, required: false, schema: {type: integer, minimum: 1, maximum: 50, default: 10}}
+      responses: {"200": {description: Matching products}}
+  /products/{sku}/stock:
+    get:
+      operationId: getStock
+      summary: Units in stock per warehouse for one product.
+      parameters:
+        - {name: sku, in: path, required: true, schema: {type: string}}
+      responses: {"200": {description: Stock levels}}
